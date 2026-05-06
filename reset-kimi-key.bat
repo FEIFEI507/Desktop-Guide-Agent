@@ -1,0 +1,4 @@
+@echo off
+cd /d "%~dp0"
+set "PROJECT_ROOT=%CD%"
+powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "$ErrorActionPreference='Stop'; $envFile=Join-Path $env:PROJECT_ROOT '.env.local'; Add-Type -AssemblyName Microsoft.VisualBasic; $key=[Microsoft.VisualBasic.Interaction]::InputBox('Paste the new Kimi API Key. It usually starts with sk-kimi-.','Change Kimi API Key',''); if (-not $key) { Write-Host 'No key entered. Canceled.'; pause; exit 1 }; if (-not (Test-Path -LiteralPath $envFile)) { New-Item -ItemType File -Path $envFile -Force | Out-Null }; $lines=@(Get-Content -LiteralPath $envFile -ErrorAction SilentlyContinue); $found=$false; $next=foreach($line in $lines){ if($line -match '^KIMI_API_KEY='){ $found=$true; 'KIMI_API_KEY=' + $key.Trim() } else { $line } }; if(-not $found){ $next += 'KIMI_API_KEY=' + $key.Trim() }; Set-Content -LiteralPath $envFile -Value $next -Encoding UTF8; Write-Host 'Kimi API Key updated:' $envFile; pause"

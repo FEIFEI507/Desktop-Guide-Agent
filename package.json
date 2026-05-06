@@ -1,0 +1,23 @@
+{
+  "name": "graduation-exhibition-guide-agent",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:kb": "node scripts/build-kb.mjs",
+    "build": "vite build",
+    "validate:kimi": "node scripts/validate-kimi.mjs",
+    "doctor": "node scripts/doctor.mjs",
+    "doc": "node scripts/generate-dev-doc.mjs",
+    "dev": "vite --host 127.0.0.1 --port 5173",
+    "start": "npm run build:kb && npm run build && node scripts/server.mjs",
+    "preview": "node scripts/server.mjs"
+  },
+  "dependencies": {
+    "docx": "^9.6.1",
+    "jszip": "^3.10.1",
+    "pdf-parse": "^1.1.1",
+    "three": "^0.184.0",
+    "vite": "^5.4.19"
+  }
+}

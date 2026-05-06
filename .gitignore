@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.env.local
+.kimi-config.toml
+*.log
+*.pid
